@@ -1,0 +1,154 @@
+{% extends 'exam/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <link href="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <style type="text/css">
+      a:link {
+        text-decoration: none;
+      }
+  
+      .order-card {
+        color: rgb(255, 255, 255);
+      }
+  
+      .bg-c-blue {
+        background: #104f66;
+      }
+  
+      .bg-c-gtx {
+        background:#303a3c;
+      }
+  
+      .bg-c-yellow {
+        background: #53616e;
+      }
+  
+      .bg-c-pink {
+        background: #663a30;
+      }
+  
+  
+      .card {
+        
+        -webkit-box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+        box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
+        margin-bottom: 30px;
+        -webkit-transition: all 0.3s ease-in-out;
+        transition: all 0.3s ease-in-out;
+      }
+  
+      .card .card-block {
+        padding: 25px;
+      }
+  
+      .order-card i {
+        font-size: 26px;
+      }
+  
+      .f-left {
+        float: left;
+      }
+  
+      .f-right {
+        float: right;
+      }
+      header {
+      left: 0px;
+      right: 0px;
+    }
+    </style>
+  </head>
+<br><br>
+
+  <div class="container">
+    <h4 style="text-align: center;"> Add New Lecturer</h4>
+    <form method="POST" autocomplete="off" enctype="multipart/form-data" class="border p-4 bg-light">
+    {% csrf_token %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    {% endfor %}
+    
+    <div class="form-row">
+      <div class="form-group col-md-4">
+        <label for="first_name">First Name</label>
+        <input type="text" name="first_name" class="form-control form-control-sm" id="first_name">
+      </div>
+
+      <div class="form-group col-md-4">
+        <label for="last_name">Middle Name</label>
+        <input type="text" name="middle_name" class="form-control form-control-sm" id="last_name">
+      </div>
+      <div class="form-group col-md-4">
+        <label for="middle_name">Last Name</label>
+        <input type="text" name="last_name" class="form-control form-control-sm" id="middle_name">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="staff_no">Staff Number</label>
+        <input type="text" name="staff_no" class="form-control form-control-sm" id="staff_no">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="contact">Contact</label>
+        <input type="text" name="mobile" class="form-control form-control-sm" id="contact">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="Address">Address</label>
+        <input type="text" name="address" class="form-control form-control-sm" id="Address">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="allocated_course">Allocated Course</label>
+        <select name="course" class="form-control form-control-sm" id="course">
+              <option value="" selected disabled>--Select Course--</option>
+              {% for c in course %}
+              <option value="{{c.id}}">{{c.course_code}}</option>
+              {% endfor %}
+            </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="email">email</label>
+        <input type="email" name="email" class="form-control form-control-sm" id="email">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="profile_pic">Profile Picture</label>
+        <input type="file" name="profile_pic" class="form-control form-control-sm" id="profile_pic">
+      </div>
+    </div>
+
+    <input type="hidden" name="password" id="" value="Password">
+
+
+    <button type="submit" class="btn btn-primary btn-lg rounded-0">Sign Up</button>
+  </form>
+
+  </div>
+
+
+<br><br><br><br><br><br><br><br><br><br>
+
+<script src="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+
+
+{% endblock content %}

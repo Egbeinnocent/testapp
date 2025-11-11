@@ -1,0 +1,38 @@
+{% extends 'exam/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+  a:link {
+        text-decoration: none;
+      }
+    
+  </style>
+</head>
+<h2 style="text-align:center;">Add Course</h2>
+<form method="POST" autocomplete="off" style="margin:100px;margin-top: 0px;">
+    {%csrf_token%}
+    <div class="form-group">
+      <label for="course_title">Course Title</label>
+      {% render_field courseForm.course_title class="form-control rounded-0" placeholder="Example: Software Engineering" %}
+
+      <label for="course_code">Course Code</label>
+      {% render_field courseForm.course_code class="form-control rounded-0" placeholder="Example: SE101" %}
+
+      <label for="agregt">Aggregate</label>
+      {% render_field courseForm.agregt class="form-control rounded-0" placeholder="Example: 70%" %}
+    </div>
+    
+
+    <button type="submit" class="btn btn-primary rounded-0">Add Course Info</button>
+  </form>
+<br><br><br>
+{% endblock content %}

@@ -1,0 +1,51 @@
+{% extends 'teacher/teacherbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<h2 style="text-align:center;">Add Question</h2>
+<form method="POST" autocomplete="off" style="margin:100px;margin-top: 0px;">
+    {%csrf_token%}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  <div class="form-group">
+    <label for="id_courseID">Course</label>
+    {%if t %}
+    <input type="text" name="courseID" id="id_courseID" value="{{t.allocated_course}}" class="form-control form-control-sm rounded-0"/>
+    {% endif %}
+    <label for="id_question">Question</label>
+    <input type="text" name="question" id="id_question" required class="form-control form-control-sm rounded-0" placeholder="Example: What is the relation calculus?"/>
+
+    <label for="id_marks">Marks</label>
+    <input type="number" name="marks" id="id_marks" required class="form-control form-control-sm rounded-0" placeholder="Example: 5"/>
+
+    <label for="id_option1">Option 1</label>
+    <input type="text" name="option1" id="id_option1" required class="form-control form-control-sm rounded-0" placeholder="Example: It is a kind of procedural language"/>
+    <label for="id_option2">Option 2</label>
+    <input type="text" name="option2" id="id_option2" required class="form-control form-control-sm rounded-0" placeholder="Example: It is a non-procedural language"/>
+    
+    <label for="id_option3">Option 3</label>
+    <input type="text" name="option3" id="id_option3" required class="form-control form-control-sm rounded-0" placeholder="Example: It is a high-level language"/>
+    <br />
+    <label for="id_option4">Option 4</label>
+    <input type="text" name="option4" id="id_option4" required class="form-control form-control-sm rounded-0" placeholder="Example: It is Data Definition language"/>
+    <br />
+    <label for="id_answer">Correct Answer</label>
+    <select name="answer" id="" class="form-control form-control-sm rounded-0">
+      <option value="option1">Option 1</option>
+      <option value="option2">Option 2</option>
+      <option value="option3">Option 3</option>
+      <option value="option4">Option 4</option>
+    </select>
+    
+  </div>
+
+    
+
+    <button type="submit" class="btn btn-success" style="border-radius: 0%;">Submit Question</button>
+  </form>
+<br><br><br>
+{% endblock content %}
